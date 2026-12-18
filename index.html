@@ -277,4 +277,30 @@ if(document.documentElement.classList.contains('m')){
  ORD.forEach(n=>{nav.observe(el(n));run.observe(el(n))});
  [3,4,5].forEach(k=>fit(k,0,0));
 }
-</script><noscript><p style="position:fixed;inset:auto 0 0;background:#ffd60a;padding:1em;z-index:99">سردية: نوظّف التقنية في خدمة الثقافة. للتواصل: info@sardiyaco.com</p></noscript></body></html>
+</script><noscript><p style="position:fixed;inset:auto 0 0;background:#ffd60a;padding:1em;z-index:99">سردية: نوظّف التقنية في خدمة الثقافة. للتواصل: info@sardiyaco.com</p></noscript><script>/* عدّ الزيارات: رقم عشوائي لكل جهاز، بلا أسماء ولا عناوين */
+(()=>{const API='https://script.google.com/macros/s/AKfycbxz8MxoT5cb-X68d-rY3ePTrvrM0HYkrEJd5JkpFKPsr9gNmMVp-UVXEskSagZ1PZS2/exec',HOST='sardiyaco.com';if(location.hostname!=HOST||navigator.webdriver)return;
+try{const L=localStorage,q=new URLSearchParams(location.search),rnd=p=>p+Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>(x%36).toString(36)).join('');
+ if(q.has('team')){const off=q.get('team')=='0';off?L.removeItem('sr_team'):L.setItem('sr_team','1');const b=document.createElement('div');b.textContent=off?'تم. زيارات هذا الجهاز تنحسب الآن.':'تم. زيارات هذا الجهاز لا تنحسب.';b.style.cssText='position:fixed;inset:70px 16px auto;margin:auto;max-width:420px;background:#131313;color:#fff;padding:14px 18px;z-index:99;font-size:20px;text-align:center';document.body.append(b);setTimeout(()=>b.remove(),6000)}
+ if(L.getItem('sr_team'))return;
+ let dev=L.getItem('sr_dev');if(!dev){dev=rnd('d');L.setItem('sr_dev',dev)}
+ const SS=sessionStorage;let v=null;try{v=JSON.parse(SS.getItem('sr'))}catch{}
+ if(!v||Date.now()-v.last>18e5){let h='';try{h=new URL(document.referrer).hostname.replace(/^www\./,'')}catch{}if(h==HOST)h='';const s=(q.get('s')||'').toLowerCase();
+  v={id:rnd('v'),at:Date.now(),last:Date.now(),src:/^[a-z0-9-]{1,20}$/.test(s)?s:h,secs:Array(11).fill(0),acts:[],mail:0}}
+ const G={0:0,1:1,8:2,15:3,2:4,3:5,4:5,5:5,6:5,7:5,9:6,10:7,11:8,12:9,14:10},tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'',pc=+matchMedia('(hover:hover) and (pointer:fine)').matches;
+ let act=Date.now(),sent='',t=0,lt=Date.now();
+ const ua=navigator.userAgent,br=/Edg\//.test(ua)?'Edge':/OPR\/|Opera/.test(ua)?'Opera':/SamsungBrowser/.test(ua)?'Samsung':/CriOS|Chrome\//.test(ua)?'Chrome':/FxiOS|Firefox\//.test(ua)?'Firefox':/Safari\//.test(ua)?'Safari':'أخرى',os=/iPhone|iPad|iPod/.test(ua)?'iOS':/Android/.test(ua)?'Android':/Mac OS X/.test(ua)?'macOS':/Windows/.test(ua)?'Windows':/Linux/.test(ua)?'Linux':'أخرى',lang=(navigator.language||'').slice(0,5),scr=screen.width+'x'+screen.height,cm=(q.get('utm_campaign')||q.get('c')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,30);
+ let geo={};try{geo=JSON.parse(L.getItem('sr_geo'))||{}}catch{}
+ if(!geo.d||Date.now()-geo.d>6048e5)fetch('https://ipapi.co/json/').then(r=>r.json()).then(j=>{if(j&&!j.error){geo={d:Date.now(),cc:j.country_code||'',ct:j.city||'',rg:j.region||'',org:j.org||''};L.setItem('sr_geo',JSON.stringify(geo));sent=''}}).catch(()=>{});
+ const body=()=>JSON.stringify({type:'visit',id:v.id,dev,at:v.at,src:v.src,tz,pc,secs:v.secs.map(Math.round),acts:v.acts,mail:v.mail,cc:geo.cc||'',ct:geo.ct||'',rg:geo.rg||'',org:geo.org||'',br,os,lang,scr,cm});
+ const send=()=>{const b=body();if(b==sent||v.secs.reduce((a,x)=>a+x,0)<2)return;sent=b;try{if(!navigator.sendBeacon(API,b))throw 0}catch{fetch(API,{method:'POST',mode:'no-cors',keepalive:true,body:b}).catch(()=>{})}};
+ const add=(k,x)=>{x=k+': '+x.replace(/[^؀-ۿ0-9 ]/g,'').replace(/[؟،ً-ْ]/g,'').trim();if(!v.acts.includes(x)&&v.acts.length<40)v.acts.push(x)};
+ ['pointerdown','pointermove','keydown','scroll','touchstart'].forEach(k=>addEventListener(k,()=>act=Date.now(),{passive:true,capture:true}));
+ setInterval(()=>{const n=Date.now(),d=Math.min(2,(n-lt)/1000),show=!$('#fr').hidden;lt=n;if(document.hidden||n-act>(show?3e5:6e4))return;v.secs[G[S]??0]+=d;v.last=n;t+=d;SS.setItem('sr',JSON.stringify(v));if(t>4&&!sent||t>45){t=0;send()}},1000);
+ document.addEventListener('click',e=>{if(!e.isTrusted)return;const c=s=>e.target.closest(s),x=c('#qs>button'),y=c('.sh'),z=c('#sts .st'),w=c('#wd button'),u=c('#tw button');
+  if(x)add('خدمة',x.textContent);if(y)add('عرض',y.dataset.f=='bus'?'بصية':'بعثة الحج النجدية');if(z)add('خبر',z.querySelector('b').textContent);if(w)add('كلمة',w.textContent);if(u)add('بلدة',u.textContent);
+  if(c('a[href^="mailto:"]')){v.mail=1;send()}},true);
+ let qt;$('#q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{const k=nz(e.target.value),p=k&&PL.find(x=>nz(x)==k);if(p)add('بلدة',p)},1200)});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)send();else lt=Date.now()});addEventListener('pagehide',send);
+}catch{}})();
+</script>
+</body></html>
